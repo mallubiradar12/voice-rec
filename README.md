@@ -26,4 +26,14 @@ A native Android voice recorder built with Kotlin, Jetpack Compose, Material 3, 
    ```bash
    ./gradlew :app:assembleDebug
    ```
-4. Release builds are configured with signing configs managed by the environment (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`).
+   The installable APK is `app/build/outputs/apk/debug/app-debug.apk`.
+4. On your phone, download the APK, allow installation from the app you downloaded it with (for example, your browser), then open the APK to install.
+5. To let future GitHub builds update an already installed copy without a signature conflict, configure the repository Actions secret `APK_DEBUG_KEYSTORE_BASE64` with the base64-encoded keystore used for signing. Generate a compatible keystore with:
+   ```bash
+   keytool -genkeypair -v -keystore debug.keystore -storepass android \
+     -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
+     -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+   base64 -w 0 debug.keystore
+   ```
+   Add the printed value as the secret in **Settings → Secrets and variables → Actions**. If no secret is configured, each GitHub build uses a temporary signing key; uninstall the previous copy before installing a new build.
+6. Release builds are configured with signing configs managed by the environment (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`).
