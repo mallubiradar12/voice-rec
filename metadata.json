@@ -1,0 +1,6 @@
+{
+  "name": "VoxPro",
+  "description": "Professional native Android AI voice recorder with real-time waveform capture, DSP audio enhancement studio, non-destructive editing, and AI transcription.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
